@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Application &amp; Registration Form</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="page-wrapper">
+        <div class="container">
+            <!-- Application Form Card -->
+            <section id="form-card" class="card" aria-labelledby="form-title">
+                <header class="card-header">
+                    <div class="brand-badge">2026 Admissions &amp; Recruitment</div>
+                    <h1 id="form-title">Online Application Form</h1>
+                    <p class="subtitle">Please complete all required fields below. Your application will be processed immediately upon submission.</p>
+                </header>
+
+                <div id="server-error-banner" class="alert-banner alert-error" role="alert" style="display: none;"></div>
+
+                <form id="application-form" action="submit.php" method="POST" novalidate>
+                    <div class="form-grid">
+                        <!-- Full Name -->
+                        <div class="form-group full-width">
+                            <label for="full_name">Full Name <span class="required">*</span></label>
+                            <input
+                                type="text"
+                                id="full_name"
+                                name="full_name"
+                                placeholder="e.g., Alex Morgan"
+                                autocomplete="name"
+                                required
+                            >
+                            <span class="error-message" id="error-full_name"></span>
+                        </div>
+
+                        <!-- Email Address -->
+                        <div class="form-group">
+                            <label for="email">Email Address <span class="required">*</span></label>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="alex.morgan@example.com"
+                                autocomplete="email"
+                                required
+                            >
+                            <span class="error-message" id="error-email"></span>
+                        </div>
+
+                        <!-- Phone Number -->
+                        <div class="form-group">
+                            <label for="phone">Phone Number <span class="required">*</span></label>
+                            <input
+                                type="tel"
+                                id="phone"
+                                name="phone"
+                                placeholder="10-digit mobile number"
+                                maxlength="15"
+                                autocomplete="tel"
+                                required
+                            >
+                            <span class="error-message" id="error-phone"></span>
+                        </div>
+
+                        <!-- Date of Birth -->
+                        <div class="form-group">
+                            <label for="dob">Date of Birth <span class="required">*</span></label>
+                            <input
+                                type="date"
+                                id="dob"
+                                name="dob"
+                                required
+                            >
+                            <span class="error-message" id="error-dob"></span>
+                        </div>
+
+                        <!-- Course / Department or Position Applied For -->
+                        <div class="form-group">
+                            <label for="course">Course / Department / Position <span class="required">*</span></label>
+                            <select id="course" name="course" required>
+                                <option value="">-- Select an option --</option>
+                                <option value="Computer Science & Engineering">Computer Science &amp; Engineering</option>
+                                <option value="Data Science & AI">Data Science &amp; AI</option>
+                                <option value="Full-Stack Web Development">Full-Stack Web Development</option>
+                                <option value="Cloud & DevOps Engineering">Cloud &amp; DevOps Engineering</option>
+                                <option value="UI/UX Product Design">UI/UX Product Design</option>
+                                <option value="Business Analytics">Business Analytics</option>
+                            </select>
+                            <span class="error-message" id="error-course"></span>
+                        </div>
+
+                        <!-- Gender -->
+                        <div class="form-group full-width">
+                            <span class="field-label">Gender <span class="required">*</span></span>
+                            <div class="radio-group" id="gender-group">
+                                <label class="choice-pill">
+                                    <input type="radio" name="gender" value="Male" required>
+                                    <span>Male</span>
+                                </label>
+                                <label class="choice-pill">
+                                    <input type="radio" name="gender" value="Female">
+                                    <span>Female</span>
+                                </label>
+                                <label class="choice-pill">
+                                    <input type="radio" name="gender" value="Other">
+                                    <span>Other</span>
+                                </label>
+                            </div>
+                            <span class="error-message" id="error-gender"></span>
+                        </div>
+
+                        <!-- Address -->
+                        <div class="form-group full-width">
+                            <label for="address">Residential Address <span class="required">*</span></label>
+                            <textarea
+                                id="address"
+                                name="address"
+                                rows="3"
+                                placeholder="Street address, city, state/province, and postal code"
+                                autocomplete="street-address"
+                                required
+                            ></textarea>
+                            <span class="error-message" id="error-address"></span>
+                        </div>
+
+                        <!-- Skills / Interests -->
+                        <div class="form-group full-width">
+                            <span class="field-label">Skills &amp; Interests <span class="optional">(Optional)</span></span>
+                            <div class="checkbox-grid">
+                                <label class="choice-pill">
+                                    <input type="checkbox" name="skills[]" value="HTML/CSS/JS">
+                                    <span>HTML / CSS / JS</span>
+                                </label>
+                                <label class="choice-pill">
+                                    <input type="checkbox" name="skills[]" value="PHP & Backend">
+                                    <span>PHP &amp; Backend</span>
+                                </label>
+                                <label class="choice-pill">
+                                    <input type="checkbox" name="skills[]" value="Python & Data">
+                                    <span>Python &amp; Data</span>
+                                </label>
+                                <label class="choice-pill">
+                                    <input type="checkbox" name="skills[]" value="Cloud & Docker">
+                                    <span>Cloud &amp; Docker</span>
+                                </label>
+                                <label class="choice-pill">
+                                    <input type="checkbox" name="skills[]" value="UI/UX Design">
+                                    <span>UI/UX Design</span>
+                                </label>
+                                <label class="choice-pill">
+                                    <input type="checkbox" name="skills[]" value="Machine Learning">
+                                    <span>Machine Learning</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Terms & Conditions -->
+                        <div class="form-group full-width">
+                            <label class="terms-label" for="terms">
+                                <input type="checkbox" id="terms" name="terms" value="1" required>
+                                <span>I confirm that the information provided is accurate and I agree to the <strong>Terms &amp; Conditions</strong>. <span class="required">*</span></span>
+                            </label>
+                            <span class="error-message" id="error-terms"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" id="submit-btn" class="btn btn-primary">
+                            <span class="btn-text">Submit Application</span>
+                            <span class="btn-spinner" style="display: none;" aria-hidden="true"></span>
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Confirmation Card Container (Populated via AJAX) -->
+            <section id="confirmation-container" style="display: none;" aria-live="polite"></section>
+        </div>
+    </main>
+
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script src="script.js"></script>
+</body>
+</html>
